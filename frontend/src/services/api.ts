@@ -13,8 +13,10 @@
 // ---------------------------------------------------------------------------
 // Configuration
 // ---------------------------------------------------------------------------
-const API_BASE_URL: string =
-  (import.meta.env.VITE_API_BASE_URL as string) || 'http://127.0.0.1:8000';
+const RAW_API_BASE: string =
+  ((import.meta.env.VITE_API_BASE_URL as string) || '').trim() ||
+  'https://letsbuild.onrender.com';
+const API_BASE_URL: string = RAW_API_BASE.replace(/\/+$/, '');
 const DEFAULT_TIMEOUT_MS = 3500;
 
 /**

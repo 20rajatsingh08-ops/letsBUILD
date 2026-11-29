@@ -48,3 +48,5 @@
 [2026-11-29 01:31] Note: Smoke Test: Verified full-stack letsBUILD flows, weak-network queue sync, GSD checks, and production build
 [2026-11-29 09:09] Completed: Task 40 - Docs: Added judge-ready README.md for Code Relay 5.0 Sub-Track 04 submission
 [2026-11-29 09:09] Note: Docs: Added judge-ready README.md for Code Relay 5.0 Sub-Track 04 submission
+[2026-11-29 10:24] Completed: Task 41 - Config: Connected frontend API client to https://letsbuild.onrender.com
+[2026-11-29 10:24] Note: Config: Connected frontend API client to https://letsbuild.onrender.com

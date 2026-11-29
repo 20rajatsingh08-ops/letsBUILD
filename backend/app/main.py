@@ -586,13 +586,18 @@ app = FastAPI(
 default_origins = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://letsbuild.onrender.com",
 ]
-env_origins = os.environ.get("ALLOWED_ORIGINS", "")
-allowed_origins = [orig.strip() for orig in env_origins.split(",") if orig.strip()] or default_origins
+env_origins_str = os.environ.get("CORS_ORIGINS") or os.environ.get("ALLOWED_ORIGINS", "")
+custom_origins = [orig.strip() for orig in env_origins_str.split(",") if orig.strip()]
+allowed_origins = list(dict.fromkeys(default_origins + custom_origins))
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
+    allow_origin_regex=r"^https://.*\.vercel\.app$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

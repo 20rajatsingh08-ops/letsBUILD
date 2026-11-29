@@ -2,43 +2,44 @@
 
 Last Updated: 2026-11-29
 Current Milestone: M4 - Failure Drills & Conflict Guards
-Active Phase: Create Judge-Ready README.md for Code Relay 5.0 Submission
+Active Phase: Connect Frontend to Deployed Render Backend (https://letsbuild.onrender.com)
 Overall Status: VERIFIED & COMPLETED
 
 ---
 
 ## Active Task
-- **Task ID:** TASK-DOCS-JUDGE-README
-- **Title:** Create Judge-Ready README.md in Workspace Root for Code Relay 5.0 Submission
-- **Goal:** Create a comprehensive, judge-ready `README.md` tailored for Code Relay 5.0 (IIT Bhubaneswar) — Web2 Track: AI for Bharat, Sub-Track 04: Mobility, Trade & Infrastructure by Team: The Accelerators (Jaypee University Anoopshahr — Rajat Chaudhary, Lakshya Sharma, Saurabh Kumar, Bhuvnesh Kumar).
-- **Current Step:** Complete. Created `README.md` with executive overview, prototype feature details, 4 design pillars, 3-case failure drill matrix, copy-paste local setup commands, architecture map, zero-PII security declaration, and team contribution matrix.
+- **Task ID:** TASK-CONFIG-RENDER-CONNECT
+- **Title:** Connect Frontend to Deployed Render Backend (https://letsbuild.onrender.com)
+- **Goal:** Connect React/Vite frontend to deployed backend URL `https://letsbuild.onrender.com` via `import.meta.env.VITE_API_BASE_URL` with automatic trailing slash removal and fallback; create `frontend/.env.production` and `frontend/.env.example`; update `backend/app/main.py` CORS settings to support deployed frontend origins (`https://*.vercel.app` & `CORS_ORIGINS`); verify clean production build and 4-way GSD integrity.
+- **Current Step:** Complete. Verified trailing slash sanitization, env files creation, CORS regex and origin list updates, clean `npm run build` (0 errors), and GSD check/preflight pass.
 - **Verification Criteria:**
-  - `README.md` exists in workspace root and contains complete project, team, pillar, failure drill, and setup documentation.
-  - 4-Way GSD toolchain integrity verified via `python gsd.py check`.
-  - Secret scanning and diff preflight verified via `python gsd.py preflight`.
-  - Execution note logged in `progress.txt` and `.planning/STATE.md`.
+  - `frontend/src/services/api.ts` uses `VITE_API_BASE_URL` with fallback to `https://letsbuild.onrender.com` without double slashes.
+  - `frontend/.env.production` and `frontend/.env.example` created without secret keys.
+  - `backend/app/main.py` CORS supports localhost dev ports, `https://letsbuild.onrender.com`, `CORS_ORIGINS`, and Vercel domains (`https://*.vercel.app`).
+  - `npm run build` compiles cleanly (0 errors).
+  - 4-way GSD toolchain integrity verified via `python gsd.py check`.
+  - Secret scanning verified via `python gsd.py preflight`.
 
 ---
 
 ## Progress Checklist
-- [x] Created `README.md` tailored for Code Relay 5.0 (IIT Bhubaneswar) Sub-Track 04: Mobility, Trade & Infrastructure.
-- [x] Verified exact team roster: The Accelerators (Rajat Chaudhary, Lakshya Sharma, Saurabh Kumar, Bhuvnesh Kumar).
-- [x] Documented core prototype features: Planner feasibility, dual-track worker matching, letsfind craft analysis, builder workspace & feed, and consent shield.
-- [x] Mapped 4 Design Pillars: Privacy & Consent, Inclusive Access, Low-Bandwidth Resilience, and Auditability.
-- [x] Formatted 3-Case Failure Drill Matrix with exact runtime behaviors.
-- [x] Provided copy-paste local setup instructions for FastAPI (`port 8000`) and Vite (`port 3000`).
-- [x] Formally declared zero real PII and zero hardcoded secrets.
+- [x] Updated `frontend/src/services/api.ts` to use `import.meta.env.VITE_API_BASE_URL` with fallback to `https://letsbuild.onrender.com` and trailing slash trimming.
+- [x] Verified offline action queue (`offlineQueue.ts`), weak-network mode toggle, and local fallbacks remain intact.
+- [x] Created `frontend/.env.production` with `VITE_API_BASE_URL=https://letsbuild.onrender.com`.
+- [x] Created `frontend/.env.example` documenting `VITE_API_BASE_URL` without secrets.
+- [x] Updated `backend/app/main.py` CORS middleware with expanded origins list, `CORS_ORIGINS` support, and `allow_origin_regex=r"^https://.*\.vercel\.app$"`.
+- [x] Verified `npm run build` compiles cleanly with zero errors across all 45 modules in 1.22s.
 - [x] Verified `python gsd.py check` passes all 4 toolchains (GSD, Roo Code, CodeRabbit, Ralph Loop).
-- [x] Verified `python gsd.py preflight` confirms zero secrets and 100% sync.
+- [x] Verified `python gsd.py preflight` confirms zero secrets, clean gitignore, and 100% sync.
 - [x] Logged execution notes in `progress.txt` and `.planning/STATE.md`.
 
 ---
 
 ## Blockers & Risks
-- None. Full project documentation and codebase are judge-ready.
+- None. Frontend and backend are configured for both live deployed URL and local development.
 
 ## Immediate Next Steps
-- Final submission package and repository link ready for judges.
+- Platform ready for live Vercel / Render deployment testing and evaluation.
 
 ---
 - **[2026-11-28 20:26:25]** Frontend Step F4: Implemented Connect view matching 04ConnectWorkers with trade sections, worker cards, and consent gate
@@ -77,3 +78,4 @@ Overall Status: VERIFIED & COMPLETED
 - **[2026-11-29 01:18:36]** Failure Drill Step F4: Added ambiguous input clarification guard and weak-network queue sync indicator
 - **[2026-11-29 01:31:44]** Smoke Test: Verified full-stack letsBUILD flows, weak-network queue sync, GSD checks, and production build
 - **[2026-11-29 09:09:15]** Docs: Added judge-ready README.md for Code Relay 5.0 Sub-Track 04 submission
+- **[2026-11-29 10:24:22]** Config: Connected frontend API client to https://letsbuild.onrender.com

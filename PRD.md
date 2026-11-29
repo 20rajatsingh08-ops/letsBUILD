@@ -428,6 +428,16 @@ Configure bounded autonomous self-correction loop in Antigravity.
 - Formatted 3-Case Failure Drill Matrix with exact runtime behaviors.
 - Added copy-paste local setup commands, architecture breakdown, security/PII zero-leakage declaration, and team contribution matrix.
 
+## Task 41: Connect Frontend to Deployed Render Backend (https://letsbuild.onrender.com) [COMPLETED]
+- Updated `frontend/src/services/api.ts` to sanitize and use `import.meta.env.VITE_API_BASE_URL` with automatic trailing slash removal and fallback to `https://letsbuild.onrender.com`.
+- Preserved offline queue (`offlineQueue.ts`), weak-network mode toggle, and deterministic local fallback handling.
+- Created `frontend/.env.production` configuring `VITE_API_BASE_URL=https://letsbuild.onrender.com`.
+- Created `frontend/.env.example` documenting `VITE_API_BASE_URL` with zero secrets.
+- Updated `backend/app/main.py` CORS middleware: merged default dev origins (`localhost:3000`, `127.0.0.1:3000`, `localhost:5173`, `127.0.0.1:5173`, `https://letsbuild.onrender.com`), added support for `CORS_ORIGINS` / `ALLOWED_ORIGINS` env vars, and added `allow_origin_regex=r"^https://.*\.vercel\.app$"` for Vercel deployments.
+- Verified production build: `cd frontend && npm run build` compiles cleanly (0 errors, 45 modules, 1.22s).
+- Verified 4-way GSD toolchain integrity (`gsd check`) and preflight scan (`gsd preflight`).
+
+
 
 
 
