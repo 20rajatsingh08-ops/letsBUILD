@@ -1,0 +1,96 @@
+{
+  "consent_states": {
+    "w-01": false,
+    "w-02": true
+  },
+  "audit_trail": [
+    {
+      "entry_id": "audit-1795876149-84cfd2",
+      "timestamp": "2026-11-28T19:59:09.356080Z",
+      "subject_id": "w-01",
+      "subject_name": "Rameshwar Yadav",
+      "action": "withdraw",
+      "actor_role": "homeowner",
+      "contact_unlocked": false,
+      "status": "Consent Withdrawn",
+      "reason": "Homeowner revoked consent"
+    },
+    {
+      "entry_id": "audit-1795876149-f9dd44",
+      "timestamp": "2026-11-28T19:59:09.343177Z",
+      "subject_id": "w-01",
+      "subject_name": "Rameshwar Yadav",
+      "action": "grant",
+      "actor_role": "homeowner",
+      "contact_unlocked": true,
+      "status": "Consent Confirmed",
+      "reason": "Homeowner confirmed consent"
+    },
+    {
+      "entry_id": "audit-1795874858-478e3f",
+      "timestamp": "2026-11-28T19:37:38.596084Z",
+      "subject_id": "w-01",
+      "subject_name": "Rameshwar Yadav",
+      "action": "withdraw",
+      "actor_role": "homeowner",
+      "contact_unlocked": false,
+      "status": "Consent Withdrawn",
+      "reason": "Homeowner withdrew consent test"
+    },
+    {
+      "entry_id": "audit-1795874858-2eb0b6",
+      "timestamp": "2026-11-28T19:37:38.595219Z",
+      "subject_id": "w-01",
+      "subject_name": "Rameshwar Yadav",
+      "action": "grant",
+      "actor_role": "homeowner",
+      "contact_unlocked": true,
+      "status": "Consent Confirmed",
+      "reason": "Pre-test grant"
+    },
+    {
+      "entry_id": "audit-1795874632-6e1765",
+      "timestamp": "2026-11-28T19:33:52.655181Z",
+      "subject_id": "w-01",
+      "subject_name": "Rameshwar Yadav",
+      "action": "withdraw",
+      "actor_role": "homeowner",
+      "contact_unlocked": false,
+      "status": "Consent Withdrawn",
+      "reason": "Test withdraw"
+    },
+    {
+      "entry_id": "audit-1795874632-0d88e5",
+      "timestamp": "2026-11-28T19:33:52.654280Z",
+      "subject_id": "w-01",
+      "subject_name": "Rameshwar Yadav",
+      "action": "grant",
+      "actor_role": "homeowner",
+      "contact_unlocked": true,
+      "status": "Consent Confirmed",
+      "reason": "Test grant"
+    },
+    {
+      "entry_id": "audit-seed-01",
+      "timestamp": "2026-11-28T14:10:00Z",
+      "subject_id": "system",
+      "subject_name": "System Engine",
+      "action": "system_match",
+      "actor_role": "system",
+      "contact_unlocked": false,
+      "status": "System Matched",
+      "reason": "Verified rates against active 1200 sq.ft G+2 plan"
+    },
+    {
+      "entry_id": "audit-seed-02",
+      "timestamp": "2026-11-28T14:15:00Z",
+      "subject_id": "w-01",
+      "subject_name": "Rameshwar Yadav",
+      "action": "grant",
+      "actor_role": "homeowner",
+      "contact_unlocked": true,
+      "status": "Consent Confirmed",
+      "reason": "Homeowner confirmed mutual consent for direct quote inquiry"
+    }
+  ]
+}

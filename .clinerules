@@ -1,0 +1,18 @@
+# ROO CODE - 4-WAY INTEGRATED PROTOCOL
+## (GSD + Roo Code + CodeRabbit + Ralph Loop)
+
+Whenever Roo Code is operating in this workspace, you must adhere strictly to the unified protocol:
+
+## 1. Core Principles
+1. **Spec Before Code:** Check `.planning/STATE.md` and `PRD.md` before making edits. Clarify requirements, expected inputs, outputs, and verification methods.
+2. **Atomic Execution ("Finish-the-step-before-moving-on"):** Work strictly on ONE focused step at a time.
+3. **Goal-Backward Verification:** Every change must be verified empirically (`python gsd.py check`, `python gsd.py preflight`, unit tests).
+4. **Quality Standards (CodeRabbit):** Ensure code complies with `.coderabbit.yaml` guidelines: no secret leaks, no unhandled exceptions, no empty stubs.
+5. **Single Source of State:** Keep `.planning/STATE.md` and `progress.txt` updated.
+
+## 2. Standard Commands in Workspace
+- Check current state: `python gsd.py status`
+- Check 4-way integrity: `python gsd.py check`
+- Preflight security/review check: `python gsd.py preflight`
+- Check Ralph Loop status: `python gsd.py loop`
+- Add execution log: `python gsd.py note "<summary>"`

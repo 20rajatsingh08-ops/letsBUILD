@@ -1,0 +1,70 @@
+[
+  {
+    "id": "post-4-839394",
+    "builder_name": "Rameshwar Mistri",
+    "trade": "POP & Ceiling",
+    "city": "Bengaluru",
+    "site_location": "Bengaluru",
+    "caption": "Executed 3BHK floral false ceiling with concealed warm LED strip coves.",
+    "rate_type": "sqft",
+    "rate_amount": 85.0,
+    "rate_label": "\u20b985 / sq.ft",
+    "wage_note": "Master mason wage \u2022 8hr standard shift",
+    "photos": [
+      "/assets/pop-ceiling-ref.jpg"
+    ],
+    "timestamp": "Just now",
+    "created_at": "2026-11-28T19:59:09.339506Z"
+  },
+  {
+    "id": "post-3-10f95c",
+    "builder_name": "Rameshwar Mistri",
+    "trade": "POP & False Ceiling",
+    "city": "Anoopshahr Site",
+    "site_location": "Anoopshahr Site",
+    "caption": "Completed 1200 sq.ft gypsum POP false ceiling with warm LED cove lighting in 5 days.",
+    "rate_type": "sqft",
+    "rate_amount": 85.0,
+    "rate_label": "\u20b985 / sq.ft",
+    "wage_note": "Includes 1 senior mistri + 1 helper",
+    "photos": [
+      "/assets/pop-ceiling-ref.jpg"
+    ],
+    "timestamp": "Just now",
+    "created_at": "2026-11-28T18:42:27.610493Z"
+  },
+  {
+    "id": "post-1",
+    "builder_name": "Rameshwar Mistri",
+    "trade": "POP & False Ceiling",
+    "city": "Anoopshahr",
+    "site_location": "Anoopshahr Site",
+    "caption": "Completed 1200 sq.ft gypsum POP false ceiling with concealed warm LED cove lighting and clean edge channels in 5 days. High-density plaster used for moisture resistance.",
+    "rate_type": "sqft",
+    "rate_amount": 85.0,
+    "rate_label": "\u20b985 / sq.ft",
+    "wage_note": "Includes 1 senior mistri + 1 helper",
+    "photos": [
+      "/assets/pop-ceiling-ref.jpg"
+    ],
+    "timestamp": "2 days ago",
+    "created_at": "2026-11-26T10:00:00Z"
+  },
+  {
+    "id": "post-2",
+    "builder_name": "Rameshwar Mistri",
+    "trade": "Mason / Rajmistri",
+    "city": "Bengaluru",
+    "site_location": "Whitefield Project",
+    "caption": "Independent duplex structural brickwork & 9-inch load-bearing exterior walls with M-20 grade RCC lintels. Completed column casting and slab curing on schedule.",
+    "rate_type": "day",
+    "rate_amount": 850.0,
+    "rate_label": "\u20b9850 / day",
+    "wage_note": "Master mason wage \u2022 8hr standard shift",
+    "photos": [
+      "/assets/family-home.jpg"
+    ],
+    "timestamp": "1 week ago",
+    "created_at": "2026-11-21T14:30:00Z"
+  }
+]

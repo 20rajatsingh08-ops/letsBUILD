@@ -1,0 +1,18 @@
+{
+  "ralphLoop.maxIterations": 15,
+  "ralphLoop.defaultMode": "Fast",
+  "ralphLoop.defaultModel": "Gemini 3 Flash",
+  "ralphLoop.taskFile": "PRD.md",
+  "ralphLoop.progressFile": "progress.txt",
+  "ralphLoop.promptFile": "prompt.md",
+  "ralphLoop.testCommand": "python gsd.py check",
+  "ralphLoop.lintCommand": "python gsd.py preflight",
+  "ralphLoop.buildCommand": "python gsd.py status",
+  "ralphLoop.enabledBackpressure": [
+    "test",
+    "lint"
+  ],
+  "ralphLoop.notifications.enabled": true,
+  "ralphLoop.notifications.onCompletion": true,
+  "ralphLoop.notifications.onError": true
+}

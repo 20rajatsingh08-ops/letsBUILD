@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/coderabbit-overrides.v2.json
+# CodeRabbit Configuration File
+# Documentation: https://docs.coderabbit.ai
+
+language: "en-US"
+tone_instructions: "Be concise, actionable, and constructive. Focus on code correctness, security, performance, and adherence to spec-driven development."
+early_access: false
+
+reviews:
+  profile: "chill"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  auto_review:
+    enabled: true
+    drafts: false
+    ignore_title_keywords:
+      - "WIP"
+      - "draft"
+  tools:
+    shellcheck:
+      enabled: true
+    ruff:
+      enabled: true
+    markdownlint:
+      enabled: true
+  path_filters:
+    - "!**/.planning/**"
+    - "!**/.agent/**"
+    - "!**/.agents/**"
+    - "!**/.roo/**"
+    - "!**/.vscode/**"
+  path_instructions:
+    - path: "**/*"
+      instructions: |
+        This project strictly follows the Get Shit Done (GSD) spec-driven development protocol.
+        Review all changes for:
+        1. Atomic scope: Changes should be focused, coherent, and avoid unrelated refactoring or drift.
+        2. Empirical verification: Ensure tests or assertions accompany logic changes.
+        3. Zero half-done code: Avoid empty placeholder functions, unhandled errors, or silent failures.
+        4. Security & safety: Flag hardcoded secrets, injection vectors, and unsafe operations.
+
+chat:
+  auto_reply: true

@@ -1,0 +1,17 @@
+[
+  {
+    "profile_id": "bp-01",
+    "name": "Rameshwar Mistri",
+    "email": "rameshwar@example.com",
+    "contact": "+91 98451 22710",
+    "masked_contact": "+91 \u2022\u2022\u2022\u2022\u2022 \u2022\u2022710",
+    "experience_years": 14,
+    "expert_in": [
+      "Scratch Builder / Mason",
+      "POP & Ceiling"
+    ],
+    "address": "Whitefield, Bengaluru",
+    "status": "saved",
+    "created_at": "2026-11-28T19:59:09.323249Z"
+  }
+]

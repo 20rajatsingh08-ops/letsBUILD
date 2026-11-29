@@ -1,0 +1,136 @@
+{
+  "version": "1.0.0",
+  "built_up_area_rules": {
+    "ground_coverage_ratio": 0.75,
+    "setback_allowance_note": "Assumes standard regional municipality setbacks of 3-5 ft surrounding plot perimeter",
+    "floor_multipliers": {
+      "Ground floor only": 1.0,
+      "Ground": 1.0,
+      "G+0": 1.0,
+      "Ground + 1": 2.0,
+      "G+1": 2.0,
+      "Ground + 2": 3.0,
+      "G+2": 3.0,
+      "Ground + 3": 4.0,
+      "G+3": 4.0,
+      "Ground + 4": 5.0,
+      "G+4": 5.0
+    },
+    "baseline_rate_per_sqft_inr": 1650,
+    "city_adjustment_factors": {
+      "Bengaluru": 1.08,
+      "Delhi NCR": 1.12,
+      "Mumbai": 1.22,
+      "Pune": 1.05,
+      "Hyderabad": 1.04,
+      "Jaipur": 0.96,
+      "Lucknow": 0.94,
+      "Budaun": 0.88,
+      "Anoopshahr": 0.86,
+      "default": 1.0
+    }
+  },
+  "stage_wise_breakdown": {
+    "Foundation": {
+      "weight": 0.18,
+      "percentage": 18,
+      "title": "Substructure & Foundation",
+      "description": "Site excavation, anti-termite soil treatment, PCC base bed, RCC isolated/raft footing, plinth beam casting, and damp-proof course (DPC).",
+      "common_cost_traps": [
+        "Underestimating soil excavation depth and soft clay strata requiring deeper footings",
+        "Skipping bituminous damp-proofing over plinth beam leading to capillary wall seepage",
+        "Poor compaction of backfilled earth causing floor tile settlement post-construction"
+      ],
+      "trades": ["Scratch Builder / Mason", "Mistry"]
+    },
+    "Structure": {
+      "weight": 0.32,
+      "percentage": 32,
+      "title": "Superstructure & Slab Framing",
+      "description": "RCC column casting, beam and roof slab shuttering, steel rebar tying (Fe 550D), brickwork or AAC block masonry, and lintel beam casting.",
+      "common_cost_traps": [
+        "Unhedged spot price spikes in TMT rebar steel and OPC/PPC 53-grade cement",
+        "Premature de-shuttering of RCC roof slabs before the mandatory 14-to-21 day wet curing period",
+        "Excess mortar thickness in block joints adding dead weight and structural cost"
+      ],
+      "trades": ["Scratch Builder / Mason", "Mistry", "Fabrication"]
+    },
+    "MEP": {
+      "weight": 0.16,
+      "percentage": 16,
+      "title": "Mechanical, Electrical & Plumbing (MEP)",
+      "description": "Concealed heavy-gauge PVC electrical conduit grooving, copper wire pulling, distribution board installation, concealed CPVC/UPVC water lines, and drainage slope lines.",
+      "common_cost_traps": [
+        "Chiseling structural concrete columns or beams for conduit routing instead of pre-planning sleeves",
+        "Installing unbranded CPVC pipes that fail under solar hot-water pressure",
+        "Insufficient slope in main drainage pipelines causing recurring blockages and odours"
+      ],
+      "trades": ["Electrician", "Plumber"]
+    },
+    "Finish": {
+      "weight": 0.34,
+      "percentage": 34,
+      "title": "Finishing, Joinery & Interiors",
+      "description": "Internal and external sand-face plaster, vitrified flooring/granite sill installation, gypsum POP false ceiling with LED cove channels, 3-coat paint (primer + putty + acrylic emulsion), door/window joinery, and sanitary fixtures.",
+      "common_cost_traps": [
+        "Uncontrolled budget creep in Italian marble, luxury sanitary fittings, or designer veneers",
+        "Applying wall putty over damp un-cured plaster causing efflorescence and flaking",
+        "Last-minute carpentry modifications after electrical switch plates are fixed"
+      ],
+      "trades": ["POP & Ceiling", "Carpenter", "Plumber", "Fabrication"]
+    }
+  },
+  "phased_build_rules": {
+    "budget_thresholds": {
+      "critical_shortfall_ratio": 0.65,
+      "phased_recommended_ratio": 0.8,
+      "tight_budget_warning_ratio": 0.9,
+      "fully_feasible_ratio": 1.0
+    },
+    "classification_logic": {
+      "phased_recommended": {
+        "condition": "available_budget < 0.80 * total_estimated_cost",
+        "status_badge": "Phased build recommended",
+        "alert_title": "Budget-to-Scope Adjustment Needed",
+        "guidance": "Deploy budget for complete Phase 1 (Foundation + Structure) first to avoid stalled construction mid-way."
+      },
+      "tight_budget_warning": {
+        "condition": "0.80 * total_estimated_cost <= available_budget < 0.90 * total_estimated_cost",
+        "status_badge": "Tight budget • Standard specifications advised",
+        "alert_title": "Buffer Caution",
+        "guidance": "Prioritize Grade-A structural materials; utilize standard vitrified finishes to maintain a 10% contingency buffer."
+      },
+      "fully_feasible": {
+        "condition": "available_budget >= 0.90 * total_estimated_cost",
+        "status_badge": "Fully feasible within budget",
+        "alert_title": "Healthy Financial Scope",
+        "guidance": "Plan accommodates full turn-key execution across all 4 stages with standard-to-premium craft finishes."
+      }
+    },
+    "phases_definition": {
+      "Phase 1": {
+        "name": "Substructure & Core Structural Shell",
+        "target_stages": ["Foundation", "Structure"],
+        "target_scope": "Foundation engineered for full intended floors + complete Ground floor RCC structural frame, brickwork, and roof slab.",
+        "cost_allocation_pct": 50,
+        "homeowner_benefit": "Locks structural column stubbing and eliminates the #1 risk of mid-project cash starvation."
+      },
+      "Phase 2": {
+        "name": "Upper Floors, MEP & Interior Finishes",
+        "target_stages": ["MEP", "Finish"],
+        "target_scope": "Concealed electrical and plumbing lines, upper floor expansion, gypsum false ceiling, vitrified flooring, and painting.",
+        "cost_allocation_pct": 50,
+        "homeowner_benefit": "Can be funded in stages or through rental yield from the completed ground unit."
+      }
+    },
+    "trade_to_stage_mapping": {
+      "Scratch Builder / Mason": ["Foundation", "Structure"],
+      "Mistry": ["Foundation", "Structure"],
+      "Fabrication": ["Structure", "Finish"],
+      "Electrician": ["MEP", "Finish"],
+      "Plumber": ["MEP", "Finish"],
+      "POP & Ceiling": ["Finish"],
+      "Carpenter": ["Finish"]
+    }
+  }
+}
